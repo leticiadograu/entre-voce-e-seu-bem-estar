@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre Você e o Seu Bem-Estar</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f7f8f1;
+  color: #354b3b;
+  line-height: 1.6;
+}
+
+header {
+  background: #e4eddf;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+nav a {
+  color: #354b3b;
+  text-decoration: none;
+  margin: 8px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg, #e4eddf, #f7f8f1);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+button {
+  background: #64856b;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 24px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #46694e;
+  transform: translateY(-2px);
+}
+
+section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.subtitulo {
+  color: #758477;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 27px;
+  box-shadow: 0 5px 20px #344b3b12;
+  max-width: 750px;
+  margin: 25px auto;
+}
+
+.emocoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.emocoes button {
+  background: #edf2e9;
+  color: #354b3b;
+  border: 2px solid transparent;
+  min-width: 105px;
+}
+
+.emocoes button.selecionado {
+  border-color: #64856b;
+  background: #dce9d8;
+}
+
+#resposta {
+  margin-top: 20px;
+  font-weight: 500;
+  color: #53775a;
+}
+
+.circulo {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: #a9c5a7;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+  transition: transform 4s ease-in-out;
+}
+
+.circulo.inspirar {
+  transform: scale(1.35);
+}
+
+.circulo.expirar {
+  transform: scale(1);
+}
+
+#tempo {
+  font-size: 25px;
+  margin: 15px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 15px;
+  border: 1px solid #cbd7c8;
+  border-radius: 12px;
+  font-family: inherit;
+  resize: vertical;
+  margin: 15px 0;
+  background: #fbfcf9;
+}
+
+#reflexaoResposta {
+  margin-top: 15px;
+  color: #53775a;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #e4eddf;
+  font-size: 14px;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  section {
+    padding: 45px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌿 Entre Você e o Seu Bem-Estar</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sentimentos">Sentimentos</a>
+    <a href="#respiracao">Respiração</a>
+    <a href="#desafio">Desafio</a>
+    <a href="#reflexao">Reflexão</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <h1>Que tal cuidar um pouquinho de você?</h1>
+  <p>
+    Às vezes, tudo o que precisamos é parar,
+    respirar e lembrar que também merecemos
+    carinho, atenção e cuidado.
+  </p>
+  <button onclick="document.getElementById('sentimentos').scrollIntoView({behavior:'smooth'})">
+    Começar minha experiência 🌱
+  </button>
+</section>
+
+<section id="sentimentos">
+  <h2>💚 Como você está se sentindo?</h2>
+  <p class="subtitulo">
+    Escolha a emoção que mais representa seu momento.
+  </p>
+
+  <div class="card">
+    <div class="emocoes">
+      <button onclick="escolherEmocao('feliz',this)">😊 Feliz</button>
+      <button onclick="escolherEmocao('triste',this)">😢 Triste</button>
+      <button onclick="escolherEmocao('ansioso',this)">😰 Ansioso(a)</button>
+      <button onclick="escolherEmocao('cansado',this)">😴 Cansado(a)</button>
+      <button onclick="escolherEmocao('estressado',this)">😤 Estressado(a)</button>
+      <button onclick="escolherEmocao('tranquilo',this)">😌 Tranquilo(a)</button>
+    </div>
+    <p id="resposta" aria-live="polite">
+      Sua emoção merece ser acolhida. Escolha uma opção.
+    </p>
+  </div>
+</section>
+
+<section id="respiracao" style="background:#edf2e9">
+  <h2>🌬️ Respire comigo</h2>
+  <p class="subtitulo">
+    Reserve um momento para desacelerar.
+  </p>
+
+  <div class="card">
+    <p id="instrucao">Prepare-se para começar.</p>
+    <div class="circulo" id="circulo">Respire</div>
+    <div id="tempo">00:00</div>
+    <button onclick="iniciarRespiracao()">Começar exercício</button>
+    <button onclick="pararRespiracao()" style="background:#87958a">
+      Parar
+    </button>
+  </div>
+</section>
+
+<section id="desafio">
+  <h2>🌻 Seu desafio de autocuidado</h2>
+  <p class="subtitulo">
+    Pequenas atitudes também fazem diferença.
+  </p>
+
+  <div class="card">
+    <h3 id="desafioTexto">Clique para descobrir seu desafio!</h3>
+    <br>
+    <button onclick="novoDesafio()">Descobrir desafio</button>
+  </div>
+</section>
+
+<section id="reflexao" style="background:#edf2e9">
+  <h2>📝 Um espaço para você</h2>
+  <p class="subtitulo">
+    Escreva algo que gostaria de compartilhar consigo mesmo.
+  </p>
+
+  <div class="card">
+    <textarea id="pensamento" placeholder="O que está passando pela sua cabeça hoje?"></textarea>
+    <button onclick="enviarReflexao()">Enviar reflexão</button>
+    <p id="reflexaoResposta" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="mensagem">
+  <h2>✨ Uma mensagem para você</h2>
+  <div class="card">
+    <h3 id="frase">Você merece respeitar seu próprio tempo.</h3>
+    <br>
+    <button onclick="novaFrase()">Quero outra mensagem 💚</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>🌿 Entre Você e o Seu Bem-Estar</p>
+  <p>Cuide de você. Sua jornada também importa.</p>
+</footer>
+
+<script>
+function escolherEmocao(emocao,botao) {
+  document.querySelectorAll('.emocoes button')
+    .forEach(b => b.classList.remove('selecionado'));
+
+  botao.classList.add('selecionado');
+
+  const mensagens = {
+    feliz: "Que bom! Permita-se aproveitar os momentos felizes. 💚",
+    triste: "Tudo bem não estar bem. Respeite seu tempo e acolha seus sentimentos.",
+    ansioso: "Respire com calma. Você não precisa resolver tudo de uma vez.",
+    cansado: "Descansar também é cuidar de si. Permita-se fazer uma pausa.",
+    estressado: "Faça uma pausa. Você merece um momento de tranquilidade.",
+    tranquilo: "Que bom! Valorize esse momento de paz."
+  };
+
+  document.getElementById('resposta').textContent = mensagens[emocao];
+}
+
+const desafios = [
+  "Beba um copo de água e cuide do seu corpo.",
+  "Fique um minuto longe das telas.",
+  "Escute uma música que você gosta.",
+  "Observe a natureza ao seu redor.",
+  "Faça uma pausa e respire profundamente.",
+  "Escreva três coisas pelas quais você é grato.",
+  "Dedique alguns minutos a algo que lhe faz bem."
+];
+
+function novoDesafio() {
+  const n = Math.floor(Math.random() * desafios.length);
+  document.getElementById('desafioTexto').textContent = desafios[n];
+}
+
+const frases = [
+  "Você não precisa ser perfeito para ser incrível.",
+  "Pequenos passos também levam a grandes mudanças.",
+  "Respeite seu tempo. Cada pessoa tem sua jornada.",
+  "Você merece o mesmo carinho que oferece aos outros.",
+  "Não tenha medo de recomeçar.",
+  "Sua saúde emocional também merece atenção.",
+  "Um dia de cada vez. Você está fazendo o seu melhor."
+];
+
+function novaFrase() {
+  const n = Math.floor(Math.random() * frases.length);
+  document.getElementById('frase').textContent = frases[n];
+}
+
+function enviarReflexao() {
+  const texto = document.getElementById('pensamento').value.trim();
+  const resposta = document.getElementById('reflexaoResposta');
+
+  if (!texto) {
+    resposta.textContent = "Escreva alguma coisa antes de enviar. 💚";
+    return;
+  }
+
+  resposta.textContent = "Obrigado por reservar esse momento para você. Seus sentimentos merecem acolhimento. 💚";
+  document.getElementById('pensamento').value = "";
+}
+
+let intervalo = null;
+let fase = 0;
+let segundos = 0;
+let ativo = false;
+
+function atualizarRespiracao() {
+  const circulo = document.getElementById('circulo');
+  const instrucao = document.getElementById('instrucao');
+
+  if (fase === 0) {
+    instrucao.textContent = "Inspire lentamente... (4 segundos)";
+    circulo.textContent = "Inspire";
+    circulo.className = "circulo inspirar";
+    fase = 1;
+  } else if (fase === 1) {
+    instrucao.textContent = "Solte o ar devagar... (6 segundos)";
+    circulo.textContent = "Expire";
+    circulo.className = "circulo expirar";
+    fase = 0;
+  }
+}
+
+function iniciarRespiracao() {
+  if (ativo) return;
+  ativo = true;
+  fase = 0;
+  segundos = 0;
+  atualizarRespiracao();
+
+  intervalo = setInterval(() => {
+    segundos++;
+
+    document.getElementById('tempo').textContent =
+      "00:" + String(segundos).padStart(2,'0');
+
+    if (segundos % 10 === 0) {
+      atualizarRespiracao();
+    }
+  },1000);
+}
+
+function pararRespiracao() {
+  clearInterval(intervalo);
+  intervalo = null;
+  ativo = false;
+  document.getElementById('instrucao').textContent =
+    "Exercício pausado. Obrigado por cuidar de você!";
+  document.getElementById('circulo').textContent = "Respire";
+  document.getElementById('circulo').className = "circulo";
+}
+</script>
+
+</body>
+</html>
