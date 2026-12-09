@@ -337,7 +337,7 @@ footer p { font-size: 14px; }
     </p>
   </div>
   <audio id="natureAudio" preload="metadata" loop>
-    <source src="./audio.mp3" type="audio/mp3">
+    <source src="./audio.mp3" type="audio/mpeg">
     Seu navegador não suporta a reprodução de áudio.
   </audio>
 </section>
@@ -507,7 +507,7 @@ function toggleNatureAudio() {
       }).catch((error) => {
         console.error('Erro ao reproduzir áudio:', error);
         if (audio.error && audio.error.code === 4) {
-          status.textContent = 'Arquivo "sons-da-natureza.mp3" não encontrado na pasta do site.';
+          status.textContent = 'Arquivo "audio.mp3" não encontrado na pasta do site.';
         } else {
           status.textContent = 'Não foi possível tocar o áudio. Verifique se o arquivo está na mesma pasta.';
         }
