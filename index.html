@@ -336,8 +336,9 @@ footer p { font-size: 14px; }
       Clique para ouvir água corrente e passarinhos.
     </p>
   </div>
-  <audio id="natureAudio" preload="none" loop>
-    <source src="sons-da-natureza.mp3" type="audio/mpeg">
+  <audio id="natureAudio" preload="metadata" loop>
+    <source src="./sons-da-natureza.mp3" type="audio/mp3">
+    Seu navegador não suporta a reprodução de áudio.
   </audio>
 </section>
 
@@ -472,6 +473,7 @@ footer p { font-size: 14px; }
 <footer>
   <h3>🌿 Entre Você e o Seu Bem-Estar</h3>
   <p>Cuide de você. Sua jornada também importa.</p>
+  
   <p style="margin-top:10px">Um espaço de acolhimento, reflexão e autocuidado.</p>
 
   <p style="margin-top:10px;font-size:11px">
@@ -490,13 +492,27 @@ function toggleNatureAudio() {
 
   if (audio.paused) {
     audio.volume = 0.35;
-    audio.play().then(() => {
-      button.textContent = '⏸ Pausar sons da natureza';
-      button.setAttribute('aria-pressed', 'true');
-      status.textContent = 'Sons da natureza tocando. Aproveite este momento. 💚';
-    }).catch(() => {
-      status.textContent = 'Não foi possível carregar o áudio. Verifique sua conexão e tente novamente.';
-    });
+
+    if (audio.error) {
+      audio.load();
+    }
+
+    const playPromise = audio.play();
+
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        button.textContent = '⏸ Pausar sons da natureza';
+        button.setAttribute('aria-pressed', 'true');
+        status.textContent = 'Sons da natureza tocando. Aproveite este momento. 💚';
+      }).catch((error) => {
+        console.error('Erro ao reproduzir áudio:', error);
+        if (audio.error && audio.error.code === 4) {
+          status.textContent = 'Arquivo "sons-da-natureza.mp3" não encontrado na pasta do site.';
+        } else {
+          status.textContent = 'Não foi possível tocar o áudio. Verifique se o arquivo está na mesma pasta.';
+        }
+      });
+    }
   } else {
     audio.pause();
     button.textContent = '▶ Ouvir sons da natureza';
